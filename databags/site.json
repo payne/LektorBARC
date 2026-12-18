@@ -1,0 +1,11 @@
+{
+  "name": "Bellevue Amateur Radio Club",
+  "og_description": "The Bellevue Amateur Radio Club Website",
+  "og_image": "http://www.bellevuearc.org/images/barc_logo_lg.png",
+  "og_url": "http://www.bellevuearc.org",
+  "copyright": "Contents Copyright BARC 2018.",
+  "webmasters": ["Leonard Parkison KD0QFE", "Derek Winterstien W0DBW"],
+  "calendar_iframe": "//localendar.com/public/leo555?style=M4&show_past=N",
+  "ics_feed": "feed.ics",
+  "statcounter": {"project": 11391877, "security": "051db12f"}
+}

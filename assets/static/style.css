@@ -1,0 +1,55 @@
+/* Styling approximating the original bellevuearc.org table layout */
+html { min-height: 100%; }
+body {
+  margin: 0; padding: 0; color: black; min-height: 100vh;
+  background: #66b3ff linear-gradient(to left top, blue, white) no-repeat fixed;
+  font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px;
+}
+.page { display: flex; align-items: flex-start; gap: 25px; padding: 25px; max-width: 1150px; }
+.main { width: 800px; max-width: 100%; background: #EFEFEF; border-radius: 5px; padding: 25px; box-sizing: content-box; }
+.sidebar { width: 200px; flex-shrink: 0; padding-top: 25px; }
+@media (max-width: 1100px) { .page { flex-direction: column; } .sidebar { width: auto; display: flex; flex-wrap: wrap; gap: 20px; } }
+
+.banner { display: flex; align-items: center; gap: 1em; background: #66b3ff; border-radius: 5px; }
+.banner img { border-radius: 5px; display: block; }
+.banner h1 { margin: 0; }
+
+.events { background: white; }
+.events-title { text-align: center; font-weight: bold; text-decoration: underline; }
+#calendar-marquee { display: block; width: 800px; max-width: 100%; overflow: hidden; white-space: nowrap; padding: 10px 0; background: #fff; box-sizing: border-box; position: relative; }
+#scroll-track { display: inline-flex; width: max-content; animation: marqueeLoop 90s linear infinite; }
+#calendar-marquee:hover #scroll-track { animation-play-state: paused; }
+.event-ul { display: inline-flex; list-style: none; margin: 0; padding: 0 60px 0 0; gap: 60px; }
+.event-ul li { white-space: nowrap; flex-shrink: 0; display: inline-block; }
+@keyframes marqueeLoop { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+
+.intro { display: flex; gap: 1em; background: white; border-radius: 5px; font-size: 13px; }
+.intro > img { flex-shrink: 0; }
+.intro-text { padding: 0.5em 1em 0.5em 0; }
+
+.white { background: white; padding: 0 0.5em 0.5em; }
+.aligned-list { list-style: none; padding-left: 1em; }
+.aligned-list li { display: grid; grid-template-columns: 320px 1fr; gap: 10px; }
+
+.card { background: white; border: 2px solid black; border-radius: 5px; padding: 5px; margin: 0 0 2.5em; font-size: 16px; }
+.card-title { text-align: center; margin: 0.5em 0; }
+.card h5 { margin: 1em 0 0.3em; font-size: 1em; font-weight: normal; }
+.card .icon { width: 24px; height: 24px; vertical-align: middle; }
+.center { text-align: center; }
+.plain { list-style: none; padding-left: 0; }
+.powered { color: #ccc; font-size: 10px; text-align: right; width: 230px; }
+.powered a { color: #ccc; }
+.sponsors { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.sponsors img { width: 240px; height: 60px; object-fit: contain; }
+
+table.officers { font-size: 12px; border: 1px solid #CCC; font-family: Arial, Helvetica, sans-serif; }
+table.officers th { background-color: #104e8b; color: #fff; font-weight: bold; }
+table.officers td { padding: 4px; border: 1px solid #CCC; }
+
+.side-block { border-radius: 5px; margin-bottom: 25px; }
+.side-block img { display: block; border: 0; }
+.side-block.dark { background: #404040; color: white; padding-bottom: 1em; }
+.side-title { text-align: center; }
+.side-caption { color: black; }
+.footer { font-family: Arial, sans-serif; font-size: 13px; }
+iframe { max-width: 100%; }

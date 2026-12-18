@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% from "macros.html" import href %}
+{% block body %}
+{% set res = bag('resources') %}
+<section class="card">
+  <h4 class="card-title">{{ res.title }}</h4>
+  {% for section in res.sections %}
+    <h5>{{ section.heading }}</h5>
+    <ul class="plain">
+    {% for link in section.links %}
+      <li><a href="{{ href(link.url) }}">{{ link.title }}</a></li>
+    {% endfor %}
+    </ul>
+  {% endfor %}
+  {{ this.body }}
+  <p class="center"><strong><a href="{{ '/'|url }}">Back to Main Page</a></strong></p>
+</section>
+{% endblock %}

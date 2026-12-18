@@ -1,0 +1,13 @@
+{#- Resolve a databag path: external URLs pass through, site paths go through Lektor's url filter. -#}
+{% macro href(u) -%}
+{%- if u.startswith('http') or u.startswith('//') or u.startswith('mailto:') -%}{{ u }}{%- else -%}{{ ('/' ~ u)|url }}{%- endif -%}
+{%- endmacro %}
+
+{#- Entity-encode a string (like the original site does) to discourage address harvesting. -#}
+{% macro obfuscate(s) -%}
+{%- for c in s %}&#x{{ c.encode('utf-8').hex() }};{% endfor -%}
+{%- endmacro %}
+
+{% macro email_link(addr, text=none) -%}
+<a href="{{ obfuscate('mailto:' ~ addr) }}">{% if text %}{{ text }}{% else %}{{ obfuscate(addr) }}{% endif %}</a>
+{%- endmacro %}

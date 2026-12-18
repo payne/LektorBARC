@@ -1,0 +1,39 @@
+{% from "macros.html" import href %}
+{% set site = bag('site') %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ this.title }}{% endblock %}</title>
+  <meta property="og:site_name" content="{{ this.title }}">
+  <meta property="og:title" content="{{ this.title }}">
+  <meta property="og:description" content="{{ site.og_description }}">
+  <meta property="og:image" content="{{ site.og_image }}">
+  <meta property="og:url" content="{{ site.og_url }}">
+  <link rel="stylesheet" href="{{ '/static/style.css'|url }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="page">
+  <main class="main">
+    <header class="banner">
+      <img src="{{ '/images/barc200.gif'|url }}" alt="BARC">
+      <h1>{{ site.name }}</h1>
+    </header>
+
+    {% block above_intro %}{% endblock %}
+
+    <section class="intro">
+      <img src="{{ '/images/barc_logo.gif'|url }}" width="200" height="186" alt="BARC logo">
+      <div class="intro-text">{{ this.intro }}</div>
+    </section>
+
+    {% block body %}{% endblock %}
+  </main>
+
+  {% block sidebar %}{% endblock %}
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

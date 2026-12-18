@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    {"title": "More About Amateur Radio", "url": "links.html", "image": "images/links.jpg", "width": 200, "height": 186, "caption": "", "dark": true, "external": false},
+    {"title": "", "url": "http://barc.dbw.org/protocolnet/", "image": "images/ourclubnetblock200x200v2.gif", "width": 200, "height": 200, "caption": "Join us for the BARC Protocol Net, Monday Evening at 8!", "dark": false, "external": false},
+    {"title": "", "url": "http://www.3900club.com/trader-net.php", "image": "images/3900clubbanner.jpg", "width": 200, "height": 186, "caption": "", "dark": false, "external": true},
+    {"title": "", "url": "http://wiki.robotz.com/index.php/EN21_Verified_Area_Nets", "image": "images/en21nets.gif", "width": 200, "height": 436, "caption": "", "dark": false, "external": false},
+    {"title": "", "url": "https://swiradio.org/calendar-of-events/", "image": "images/swiarcswapnet.jpg", "width": 200, "height": 186, "caption": "", "dark": true, "external": false}
+  ]
+}

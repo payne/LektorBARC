@@ -1,0 +1,5 @@
+{
+  "repeaters": [
+    {"name": "Bellevue ARC Repeater", "call": "W0WYV", "frequency_mhz": "147.390", "offset": "Plus (+)", "pl_tone_hz": "131.8"}
+  ]
+}

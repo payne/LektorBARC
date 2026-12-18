@@ -1,0 +1,152 @@
+{% extends "layout.html" %}
+{% from "macros.html" import href, obfuscate, email_link %}
+{% set site = bag('site') %}
+
+{% block head %}
+<script src="https://unpkg.com/ical.js/dist/ical.es5.min.cjs"></script>
+{% endblock %}
+
+{% block above_intro %}
+<section class="events">
+  <div class="events-title">Upcoming Events for the Next 7 Days</div>
+  <div id="calendar-marquee">
+    <div id="scroll-track">
+      <ul id="event-list" class="event-ul"><li>Loading schedule...</li></ul>
+      <ul id="event-list-clone" class="event-ul"></ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block body %}
+{% set sg = bag('strategic-goals') %}
+<section class="white">
+  <h1>Bellevue Amateur Radio Club (ARC) Mission Statement</h1>
+  {{ this.mission }}
+
+  <h2>Bellevue ARC Vision Statement</h2>
+  {{ this.vision }}
+
+  <h2>Bellevue ARC Strategic Goals</h2>
+  <ul class="goal-list">{% for g in sg.goals %}<li>{{ g }}</li>{% endfor %}</ul>
+
+  <h2>Bellevue ARC Objectives</h2>
+  <ul>{% for o in sg.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+
+  <h2>Organizational alignment</h2>
+  <ul class="aligned-list">
+  {% for org in bag('org-alignment.organizations') %}
+    <li><span class="title">{% if org.url %}<a href="{{ org.url }}" target="_blank">{{ org.title }}</a>{% else %}{{ org.title }}{% endif %}</span><span class="desc">{{ org.description }}</span></li>
+  {% endfor %}
+  </ul>
+</section>
+
+{% set sponsors = bag('sponsors') %}
+{% if sponsors.show %}
+<h2>{{ sponsors.title }}:</h2>
+<section class="card sponsors">
+  {% for s in sponsors.sponsors %}<a href="{{ s.url }}"><img src="{{ href(s.logo) }}" alt="{{ s.name }}"></a>{% endfor %}
+</section>
+{% endif %}
+
+<h2>News and Announcements:</h2>
+{% set news = bag('news') %}
+<section class="card">
+  <script type="text/javascript">
+    rssfeed_url = new Array();
+    rssfeed_url[0] = "{{ news.rss_feed.url }}";
+    rssfeed_frame_width = "100%"; rssfeed_frame_height = "300"; rssfeed_scroll = "on"; rssfeed_scroll_step = "6";
+    rssfeed_scroll_bar = "on"; rssfeed_target = "_blank"; rssfeed_font_size = "14"; rssfeed_font_face = "";
+    rssfeed_border = "on"; rssfeed_css_url = ""; rssfeed_title = "on"; rssfeed_title_name = "{{ news.rss_feed.title }} ";
+    rssfeed_title_bgcolor = "#fff"; rssfeed_title_color = "#000"; rssfeed_title_bgimage = ""; rssfeed_footer = "off";
+    rssfeed_footer_name = "rss feed"; rssfeed_footer_bgcolor = "#fff"; rssfeed_footer_color = "#333"; rssfeed_footer_bgimage = "";
+    rssfeed_item_title_length = "120"; rssfeed_item_title_color = "#666"; rssfeed_item_bgcolor = "#fff"; rssfeed_item_bgimage = "";
+    rssfeed_item_border_bottom = "on"; rssfeed_item_source_icon = "off"; rssfeed_item_date = "on"; rssfeed_item_description = "on";
+    rssfeed_item_description_length = "150"; rssfeed_item_description_color = "#666"; rssfeed_item_description_link_color = "#333";
+    rssfeed_item_description_tag = "off"; rssfeed_no_items = "0"; rssfeed_cache = "bb89053171820ecb6d2c3883057e1eca";
+  </script>
+  <script type="text/javascript" src="//feed.surfing-waves.com/js/rss-feed.js"></script>
+  <div class="powered">powered by <a href="https://surfing-waves.com" rel="noopener" target="_blank">Surfing Waves</a></div>
+</section>
+
+{% for card in news.cards %}
+<section class="card {{ 'center' if card.align == 'center' }}">
+  <h4 class="card-title">{{ card.title }}</h4><hr>
+  {% for p in card.paragraphs %}<p>{{ p|safe }}</p>{% endfor %}
+  {% if card.contact %}<p>{{ card.contact.label }} {{ email_link(card.contact.email) }}</p>{% endif %}
+  {% for d in card.documents %}
+    <p><a href="{{ href(d.url) }}" target="_blank"><img src="{{ '/images/pdficon.png'|url }}" class="icon" alt="">&nbsp; {{ d.title }}</a></p>
+  {% endfor %}
+</section>
+{% endfor %}
+
+{% set board = bag('officers') %}
+<h3>Officers:</h3>
+<table class="officers">
+  <thead>
+    <tr><th colspan="{{ board.columns|length }}">{{ board.title }}</th></tr>
+    <tr>{% for c in board.columns %}<th>{{ c }}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+  {% for o in board.officers %}
+    <tr>
+      <td>{{ o.call }}</td><td>{{ o.name }}</td><td>{{ o.position }}</td>
+      <td>{{ obfuscate(o.phone) }}</td><td>{{ obfuscate(o.email) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p>Talk to Us:</p>
+<ul>
+{% for r in bag('repeaters.repeaters') %}
+  <li>{{ r.name }} ({{ r.call }}) – {{ r.frequency_mhz }} Mhz, {{ r.offset }} offset, PL: {{ r.pl_tone_hz }} hz</li>
+{% endfor %}
+</ul>
+
+{% set nets = bag('nets') %}
+<h3>Local Amateur Radio NETs</h3>
+{{ this.nets_intro }}
+<ul><li><a href="{{ nets.area_nets_link.url }}">{{ nets.area_nets_link.title }}</a></li></ul>
+<p>The Bellevue Amateur Radio Club official weekly net is the {{ nets.protocol_net.name }} which takes place {{ nets.protocol_net.day }}s at {{ nets.protocol_net.time }}. {{ nets.protocol_net.description }}</p>
+<p>Visit the <a href="{{ nets.protocol_net.url }}">Protocol Net Official Web page</a></p>
+
+<h3>Local Amateur Web Sites:</h3>
+{% for group in bag('local-websites.groups') %}
+  <p>==={{ group.name }}===</p>
+  <ul>
+  {% for s in group.sites if not s.hidden %}
+    <li><a href="{{ s.url }}">{{ s.title }}</a>{% if s.note %} - ''{{ s.note }}''{% endif %}</li>
+  {% endfor %}
+  </ul>
+{% endfor %}
+
+<h3>Join B.A.R.C.</h3>
+{{ this.join }}
+
+<div class="center">
+  <h3>Event Calendar<br>(Cursor over bold date to see details.)</h3>
+  <iframe src="{{ site.calendar_iframe }}" height="1170" width="730" scrolling="no" frameborder="0"></iframe>
+</div>
+
+<footer class="footer">
+  <p>{{ site.copyright }}<br>Webmasters: {{ site.webmasters|join(' - ') }}</p>
+</footer>
+{% endblock %}
+
+{% block sidebar %}
+<aside class="sidebar">
+{% for b in bag('sidebar.blocks') %}
+  <div class="side-block{{ ' dark' if b.dark }}">
+    {% if b.title %}<div class="side-title">{{ b.title }}</div>{% endif %}
+    <a href="{{ href(b.url) }}"{% if b.external %} target="_blank"{% endif %}><img src="{{ href(b.image) }}" width="{{ b.width }}" height="{{ b.height }}" alt="{{ b.title or b.caption }}"></a>
+    {% if b.caption %}<div class="side-caption">{{ b.caption }}</div>{% endif %}
+  </div>
+{% endfor %}
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script>window.BARC_ICS_URL = "{{ ('/' ~ site.ics_feed)|url }}";</script>
+<script src="{{ '/static/calendar.js'|url }}"></script>
+{% endblock %}
