@@ -22,3 +22,15 @@
 - Verified: `lektor build` succeeds; headless Chromium screenshots of both pages match the original layout.
   The events marquee shows "Events Unavailable" when opened via file:// (fetch blocked); it works when served over HTTP.
 - Added `README.md` and `.gitignore`.
+
+### Prompt
+> Create github repo LektorBARC, push all of this code there, and deploy this site using github pages.
+
+### Actions
+- Added `.github/workflows/pages.yml`: on push to `main`, installs Lektor 3.3.14 (Python 3.12, `setuptools<81`),
+  runs `lektor build -O build`, adds `.nojekyll`, and deploys with `actions/deploy-pages`.
+- `git init` (branch `main`), committed everything (including `_mirror/`), created **public** repo
+  https://github.com/payne/LektorBARC with `gh repo create --push` (public is required for free GitHub Pages).
+- Enabled Pages with build type "GitHub Actions" via `gh api`.
+- First workflow run succeeded (build 21s, deploy 9s). Verified HTTP 200 for `/`, `/links.html`, `/feed.ics`,
+  CSS/JS, images and a PDF at https://payne.github.io/LektorBARC/.
